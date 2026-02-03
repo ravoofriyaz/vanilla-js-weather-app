@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Forecast</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <i class="fa-solid fa-cloud-moon location-pin"></i>
+            <input type="text" id="city-input" placeholder="Search city (e.g., Tokyo)">
+            <button id="search-btn"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Error Toast -->
+        <div id="error-toast" class="error-toast hidden">City not found</div>
+
+        <!-- Main Card -->
+        <div class="weather-card">
+
+            <!-- Header: Location & Date -->
+            <div class="card-header">
+                <div>
+                    <h2 id="city-name">Weather App</h2>
+                    <p id="date-text">Search for a city</p>
+                </div>
+                <div class="live-badge">LIVE</div>
+            </div>
+
+            <!-- Hero: Temperature & Icon -->
+            <div class="weather-hero">
+                <i class="fa-solid fa-cloud" id="main-icon"></i>
+                <div class="temp-wrap">
+                    <h1 id="temperature">--</h1>
+                    <span class="unit">°C</span>
+                </div>
+                <p id="weather-desc">--</p>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="fa-solid fa-wind"></i>
+                    <div>
+                        <span id="wind-speed">12 km/h</span>
+                        <p>Wind</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div>
+                        <span id="humidity">42%</span>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-regular fa-eye"></i>
+                    <div>
+                        <span id="visibility">10 km</span>
+                        <p>Visibility</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <div>
+                        <span id="pressure">1012 hPa</span>
+                        <p>Pressure</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast Strip -->
+            <div class="forecast-section">
+                <h3>Today's Forecast</h3>
+                <div class="forecast-strip" id="forecast-strip">
+                    <!-- JS will populate this -->
+                    <div class="forecast-item loading-item"></div>
+                    <div class="forecast-item loading-item"></div>
+                    <div class="forecast-item loading-item"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

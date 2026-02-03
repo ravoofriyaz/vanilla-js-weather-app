@@ -1,0 +1,317 @@
+:root {
+    --bg-gradient: linear-gradient(to top right, #0f0c29, #302b63, #24243e);
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    /* Darker glass */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --accent: #4facfe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* Container */
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 12px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 15px rgba(79, 172, 254, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.location-pin {
+    color: var(--accent);
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+#city-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    flex: 1;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+#city-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#search-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+#search-btn:hover {
+    color: var(--accent);
+    transform: translateX(3px);
+}
+
+/* Error Toast */
+.error-toast {
+    background: rgba(255, 82, 82, 0.25);
+    border: 1px solid rgba(255, 82, 82, 0.4);
+    color: #ff8686;
+    text-align: center;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+/* Weather Card */
+.weather-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.card-header p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.live-badge {
+    background: rgba(79, 172, 254, 0.2);
+    color: #4facfe;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+}
+
+/* Hero Section */
+.weather-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#main-icon {
+    font-size: 6rem;
+    background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.5));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+}
+
+.temp-wrap {
+    display: flex;
+    align-items: flex-start;
+}
+
+#temperature {
+    font-size: 5.5rem;
+    font-weight: 600;
+    line-height: 1;
+    background: linear-gradient(to bottom, #fff, #b2e0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.unit {
+    font-size: 2rem;
+    margin-top: 15px;
+    color: var(--text-secondary);
+}
+
+#weather-desc {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+/* Details Grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+}
+
+.detail-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.detail-item i {
+    font-size: 1.4rem;
+    color: var(--accent);
+}
+
+.detail-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-item span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.detail-item p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Forecast Section */
+.forecast-section h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.forecast-strip {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.forecast-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.forecast-item {
+    min-width: 70px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.forecast-item.loading-item {
+    height: 110px;
+    animation: pulse 1.5s infinite;
+}
+
+.forecast-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.forecast-time {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.forecast-icon {
+    font-size: 1.2rem;
+    margin: 5px 0;
+}
+
+.forecast-temp {
+    font-weight: 600;
+}
+
+/* Utils */
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    50% {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    100% {
+        background: rgba(255, 255, 255, 0.02);
+    }
+}
